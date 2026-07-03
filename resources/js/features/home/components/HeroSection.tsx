@@ -1,67 +1,72 @@
+import { Reveal } from "@/components/motion/Reveal";
 import { ArrowRight, CheckCircle, ChevronRight } from "lucide-react";
 
 export default function HeroSection({ laravelVersion, reactVersion }: { laravelVersion: string, reactVersion: string }) {
     return (
         <section className="max-w-7xl mx-auto px-6 pt-20 pb-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-                {/* Badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF085]/20 border border-[#FFF085]/40 text-xs font-medium text-zinc-700 mb-7">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#c8a800]" />
-                    Laravel · Inertia.js · React
+            <Reveal direction="left" duration={1.2}>
+                <div>
+                    {/* Badge */}
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF085]/20 border border-[#FFF085]/40 text-xs font-medium text-zinc-700 mb-7">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#c8a800]" />
+                        Laravel · Inertia.js · React
+                    </div>
+
+                    <h1 className="text-4xl lg:text-[52px] font-semibold tracking-tight leading-[1.12] text-zinc-900 mb-6">
+                        Build Production-Ready{" "}
+                        <span className="relative inline-block">
+                            <span className="relative z-10">Laravel Applications</span>
+                            <span className="absolute bottom-1 left-0 right-0 h-3 bg-[#FFF085]/50 -z-0 rounded" />
+                        </span>{" "}
+                        Faster
+                    </h1>
+
+                    <p className="text-lg text-zinc-500 leading-relaxed mb-10 max-w-[500px]">
+                        A modern Laravel Starter Kit with authentication, role &amp; permission, settings, payment gateway, queue, notifications, reusable components, and production best practices.
+                    </p>
+
+                    <div className="flex flex-wrap gap-3">
+                        <a
+                            href="#"
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#FFF085] text-zinc-900 hover:bg-[#ffe84d] transition-colors shadow-sm"
+                        >
+                            Get Started
+                            <ArrowRight size={15} />
+                        </a>
+                        <a
+                            href="#"
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-zinc-600 border border-zinc-200 hover:border-zinc-300 hover:text-zinc-900 bg-white transition-colors"
+                        >
+                            Read Documentation
+                            <ChevronRight size={15} className="text-zinc-400" />
+                        </a>
+                    </div>
+
+                    {/* Social proof */}
+                    <div className="mt-10 flex items-center gap-6 text-sm text-zinc-400">
+                        <span className="flex items-center gap-1.5">
+                            <CheckCircle size={14} className="text-emerald-500" />
+                            MIT Licensed
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                            <CheckCircle size={14} className="text-emerald-500" />
+                            Laravel {laravelVersion}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                            <CheckCircle size={14} className="text-emerald-500" />
+                            React {reactVersion.slice(1, reactVersion.length)}
+                        </span>
+                    </div>
                 </div>
-
-                <h1 className="text-4xl lg:text-[52px] font-semibold tracking-tight leading-[1.12] text-zinc-900 mb-6">
-                    Build Production-Ready{" "}
-                    <span className="relative inline-block">
-                        <span className="relative z-10">Laravel Applications</span>
-                        <span className="absolute bottom-1 left-0 right-0 h-3 bg-[#FFF085]/50 -z-0 rounded" />
-                    </span>{" "}
-                    Faster
-                </h1>
-
-                <p className="text-lg text-zinc-500 leading-relaxed mb-10 max-w-[500px]">
-                    A modern Laravel Starter Kit with authentication, role &amp; permission, settings, payment gateway, queue, notifications, reusable components, and production best practices.
-                </p>
-
-                <div className="flex flex-wrap gap-3">
-                    <a
-                        href="#"
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-[#FFF085] text-zinc-900 hover:bg-[#ffe84d] transition-colors shadow-sm"
-                    >
-                        Get Started
-                        <ArrowRight size={15} />
-                    </a>
-                    <a
-                        href="#"
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-zinc-600 border border-zinc-200 hover:border-zinc-300 hover:text-zinc-900 bg-white transition-colors"
-                    >
-                        Read Documentation
-                        <ChevronRight size={15} className="text-zinc-400" />
-                    </a>
-                </div>
-
-                {/* Social proof */}
-                <div className="mt-10 flex items-center gap-6 text-sm text-zinc-400">
-                    <span className="flex items-center gap-1.5">
-                        <CheckCircle size={14} className="text-emerald-500" />
-                        MIT Licensed
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                        <CheckCircle size={14} className="text-emerald-500" />
-                        Laravel {laravelVersion}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                        <CheckCircle size={14} className="text-emerald-500" />
-                        React {reactVersion.slice(1, reactVersion.length)}
-                    </span>
-                </div>
-            </div>
+            </Reveal>
 
             {/* Code editor */}
-            <div className="relative">
-                <div className="absolute -inset-4 bg-gradient-to-br from-[#FFF085]/10 to-transparent rounded-3xl blur-2xl pointer-events-none" />
-                <CodeEditor />
-            </div>
+            <Reveal direction="right" duration={1.2}>
+                <div className="relative">
+                    <div className="absolute -inset-4 bg-gradient-to-br from-[#FFF085]/10 to-transparent rounded-3xl blur-2xl pointer-events-none" />
+                    <CodeEditor />
+                </div>
+            </Reveal>
         </section>
     )
 }
