@@ -14,6 +14,9 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
+Route::get('/getting-started', function () {
+    return Inertia::render('Public/Docs/GettingStarted/Index');
+});
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
