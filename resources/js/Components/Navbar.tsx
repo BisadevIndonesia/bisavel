@@ -17,11 +17,9 @@ export default function NavBar() {
         <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-sm border-b border-black/[0.06]">
             <div className="max-w-7xl mx-auto px-6 h-[60px] flex items-center justify-between">
                 {/* Logo */}
-                <a href="#" className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-[#FFF085] flex items-center justify-center shadow-sm">
-                        <span className="text-[11px] font-bold text-black">B</span>
-                    </div>
-                    <span className="text-[15px] font-semibold tracking-tight text-zinc-900">Bisavel</span>
+                <a href="#" className="flex items-center">
+                    <img className="w-16" src="/logo-laravel-react-inertia.png" />
+                    <span className="text-lg font-bold tracking-tight text-zinc-900">Bisavel</span>
                 </a>
 
                 {/* Desktop nav */}

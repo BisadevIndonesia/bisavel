@@ -1,6 +1,6 @@
 import { ArrowRight, CheckCircle, ChevronRight } from "lucide-react";
 
-export default function HeroSection() {
+export default function HeroSection({ laravelVersion, reactVersion }: { laravelVersion: string, reactVersion: string }) {
     return (
         <section className="max-w-7xl mx-auto px-6 pt-20 pb-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -48,11 +48,11 @@ export default function HeroSection() {
                     </span>
                     <span className="flex items-center gap-1.5">
                         <CheckCircle size={14} className="text-emerald-500" />
-                        Laravel 11+
+                        Laravel {laravelVersion}
                     </span>
                     <span className="flex items-center gap-1.5">
                         <CheckCircle size={14} className="text-emerald-500" />
-                        React 18
+                        React {reactVersion.slice(1, reactVersion.length)}
                     </span>
                 </div>
             </div>

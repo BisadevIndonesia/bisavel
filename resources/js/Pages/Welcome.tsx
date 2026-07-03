@@ -7,14 +7,14 @@ import { PageProps } from '@/types';
 
 export default function Welcome({
     auth,
+    reactVersion,
     laravelVersion,
-    phpVersion,
-}: PageProps<{ laravelVersion: string; phpVersion: string }>) {
+}: PageProps<{ laravelVersion: string; phpVersion: string, reactVersion: string }>) {
 
     return (
         <PublicLayout>
             {/* -- Hero Section -- */}
-            <HeroSection />
+            <HeroSection reactVersion={reactVersion} laravelVersion={laravelVersion} />
 
             {/* -- Features Section -- */}
             <FeaturesSection />

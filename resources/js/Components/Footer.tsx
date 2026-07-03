@@ -3,10 +3,10 @@ export default function Footer() {
         <footer className="border-t border-black/[0.06]">
             <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-md bg-[#FFF085] flex items-center justify-center">
-                        <span className="text-[10px] font-bold text-black">B</span>
-                    </div>
-                    <span className="text-sm font-semibold text-zinc-800">Bisavel</span>
+                    <a href="#" className="flex items-center">
+                        <img className="w-16" src="/logo-laravel-react-inertia.png" />
+                        <span className="text-lg font-bold tracking-tight text-zinc-900">Bisavel</span>
+                    </a>
                 </div>
 
                 <nav className="flex items-center gap-6">
