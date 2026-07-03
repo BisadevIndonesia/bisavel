@@ -1,11 +1,12 @@
+import { usePage } from "@inertiajs/react";
 import { ArrowRight, GitBranch } from "lucide-react";
 import { useState } from "react";
 import { Reveal } from "./motion/Reveal";
 
 export default function NavBar() {
     const NAV_LINKS = [
-        { label: "Home", href: "#", active: true },
-        { label: "Docs", href: "#", active: false },
+        { label: "Home", href: "/", active: true },
+        { label: "Docs", href: "/docs/gettings-started", active: false },
         { label: "Components", href: "#", disabled: true },
         { label: "Templates", href: "#", disabled: true },
         { label: "Changelog", href: "#", disabled: true },
@@ -13,6 +14,11 @@ export default function NavBar() {
     ];
 
     const [menuOpen, setMenuOpen] = useState(false);
+    const { url: currentUrl } = usePage();
+
+    const isActive = (url: string) => {
+        return url === currentUrl;
+    }
 
     return (
         <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-sm border-b border-black/[0.06]">
@@ -32,7 +38,7 @@ export default function NavBar() {
                                 href={link.disabled ? undefined : link.href}
                                 className={[
                                     "flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm transition-colors",
-                                    link.active
+                                    isActive(link.href)
                                         ? "text-zinc-900 font-medium bg-zinc-100"
                                         : link.disabled
                                             ? "text-zinc-300 cursor-not-allowed"

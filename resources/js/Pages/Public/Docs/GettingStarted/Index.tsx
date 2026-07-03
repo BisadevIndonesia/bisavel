@@ -1,6 +1,9 @@
+import DocLayout from "@/Layouts/DocLayout";
 
 export default function Installation() {
     return (
-        <div></div>
+        <DocLayout>
+            hallo
+        </DocLayout>
     )
 }
