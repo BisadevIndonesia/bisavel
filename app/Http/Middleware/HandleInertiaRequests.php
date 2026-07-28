@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\Role;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -33,9 +32,13 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                'user' => [
+                    ...(!$request->user() ? [] : $request->user()->toArray()),
+                    'role' => $request->user()?->getRoleNames()->first(),
+                    'status' => $request->user()?->email_verified_at != null ? 'active' : 'inactive',
+                ],
             ],
-            'permissions' => $request->user()
+            'user_permissions' => $request->user()
                 ? $request->user()->getAllPermissions()->pluck('name')
                 : [],
 

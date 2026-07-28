@@ -6,7 +6,7 @@ use App\Models\Role;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\PermissionRegistrar;
 
-class UserRolePermission extends Seeder
+class AssignSuperAdminPermission extends Seeder
 {
     /**
      * Run the database seeds.
@@ -15,8 +15,13 @@ class UserRolePermission extends Seeder
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        $user = Role::findByName('User');
+        $user = Role::findByName('Super Admin');
 
-        $user->givePermissionTo([]);
+        $user->givePermissionTo([
+            'users.create',
+            'users.view',
+            'users.update',
+            'users.delete',
+        ]);
     }
 }
