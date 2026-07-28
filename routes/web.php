@@ -3,6 +3,7 @@
 use App\Http\Controllers\Dashboard\DashboardController;
 use App\Http\Controllers\Dashboard\ManagePermission\ManagePermissionController;
 use App\Http\Controllers\Dashboard\ManageRole\ManageRoleController;
+use App\Http\Controllers\Dashboard\ManageUser\ManageUserController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\File;
@@ -32,6 +33,11 @@ Route::middleware(['auth', 'verified'])->prefix('dashboard')->group(function () 
     Route::delete('/manage-role/{role}', [ManageRoleController::class, 'destroy'])->name('manage-role.destroy');
     Route::patch('/manage-role/{role}', [ManageRoleController::class, 'update'])->name('manage-role.update');
     Route::patch('/manage-role/{role}/permissions', [ManagePermissionController::class, 'syncPermissions'])->name('manage-role.sync-permissions');
+
+    Route::get('/manage-user', [ManageUserController::class, 'index'])->name('manage-user');
+    Route::post('/manage-user', [ManageUserController::class, 'store'])->name('manage-user.store');
+    Route::patch('/manage-user/{user}', [ManageUserController::class, 'update'])->name('manage-user.update');
+    Route::delete('/manage-user/{user}', [ManageUserController::class, 'destroy'])->name('manage-user.destroy');
 });
 
 Route::middleware('auth')->group(function () {
