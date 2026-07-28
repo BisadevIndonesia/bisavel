@@ -1,11 +1,12 @@
 <?php
 
-namespace Database\Seeders\User;
+namespace Database\Seeders\Role;
 
 use App\Models\Permission;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class UserPermission extends Seeder
+class CreatePermission extends Seeder
 {
     /**
      * Run the database seeds.
@@ -13,19 +14,16 @@ class UserPermission extends Seeder
     public function run(): void
     {
         Permission::create([
-            'name' => 'users.view'
+            'name' => 'role.view',
         ]);
-
         Permission::create([
-            'name' => 'users.create'
+            'name' => 'role.create',
         ]);
-
         Permission::create([
-            'name' => 'users.update'
+            'name' => 'role.update',
         ]);
-
         Permission::create([
-            'name' => 'users.delete'
+            'name' => 'role.delete',
         ]);
     }
 }

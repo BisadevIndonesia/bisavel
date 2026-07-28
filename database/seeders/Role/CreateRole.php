@@ -1,11 +1,11 @@
 <?php
 
-namespace Database\Seeders\User;
+namespace Database\Seeders\Role;
 
 use App\Models\Role;
 use Illuminate\Database\Seeder;
 
-class UserRoles extends Seeder
+class CreateRole extends Seeder
 {
     /**
      * Run the database seeds.

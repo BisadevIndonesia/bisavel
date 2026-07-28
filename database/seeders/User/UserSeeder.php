@@ -2,9 +2,8 @@
 
 namespace Database\Seeders\User;
 
-use Database\Seeders\User\RolePermissions\AdminRolePermission;
-use Database\Seeders\User\RolePermissions\SuperAdminRolePermission;
-use Database\Seeders\User\RolePermissions\UserRolePermission;
+use Database\Seeders\User\RolePermissions\AssignAdminPermission;
+use Database\Seeders\User\RolePermissions\AssignSuperAdminPermission;
 use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
@@ -15,11 +14,10 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            UserPermission::class,
-            UserRoles::class,
-            UserRolePermission::class,
-            AdminRolePermission::class,
-            SuperAdminRolePermission::class,
+            CreatePermission::class,
+            AssignSuperAdminPermission::class,
+            AssignAdminPermission::class,
+            AssignSuperAdminPermission::class,
             CreateUser::class,
         ]);
     }

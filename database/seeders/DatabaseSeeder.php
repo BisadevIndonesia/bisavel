@@ -2,8 +2,9 @@
 
 namespace Database\Seeders;
 
+use Database\Seeders\Permission\PermissionSeeder;
 use Database\Seeders\PermissionSeeders\PermisssionSeeder;
-use Database\Seeders\RoleSeeders\RoleSeeder;
+use Database\Seeders\Role\RoleSeeder;
 use Database\Seeders\User\UserSeeder;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -20,6 +21,8 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         $this->call([
+            RoleSeeder::class,
+            PermissionSeeder::class,
             UserSeeder::class,
         ]);
     }

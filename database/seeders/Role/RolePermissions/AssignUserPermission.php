@@ -1,13 +1,13 @@
 <?php
 
-namespace Database\Seeders\User\RolePermissions;
+namespace Database\Seeders\Role\RolePermissions;
 
 use App\Models\Role;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\PermissionRegistrar;
 
-class AdminRolePermission extends Seeder
+class AssignUserPermission extends Seeder
 {
     /**
      * Run the database seeds.
@@ -16,11 +16,8 @@ class AdminRolePermission extends Seeder
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        $user = Role::findByName('Admin');
+        $user = Role::findByName('User');
 
-        $user->givePermissionTo([
-            'users.view',
-            'users.update',
-        ]);
+        $user->givePermissionTo([]);
     }
 }

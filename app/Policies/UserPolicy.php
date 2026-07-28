@@ -31,7 +31,7 @@ class UserPolicy
         return $user->can('users.update');
     }
 
-    public function destroy(User $user, User $model): bool
+    public function delete(User $user, User $model): bool
     {
         return $user->can('users.delete');
     }
