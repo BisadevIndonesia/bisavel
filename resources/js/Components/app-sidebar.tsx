@@ -12,8 +12,8 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { Roles } from "@/enums/Roles"
-import { CommandIcon, LayoutDashboardIcon, UserCog, Users } from "lucide-react"
 import { usePage } from "@inertiajs/react"
+import { CommandIcon, LayoutDashboardIcon, UserCog, Users } from "lucide-react"
 
 const data = {
   navMain: [
@@ -49,7 +49,7 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-  const {auth} = usePage().props;
+  const { auth } = usePage().props;
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>

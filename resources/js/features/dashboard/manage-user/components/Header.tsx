@@ -134,11 +134,10 @@ export default function Header({ roles }: { roles: PaginatedResponse<RoleRespons
                             <InputError message={errors.password_confirmation} className="mt-2" />
                         </Field>
 
-
                         <div className="flex justify-end gap-2">
                             <Button disabled={processing} className="cursor-pointer p-4" variant="outline" onClick={() => { setIsAddDialogOpen(false); }}>Cancel</Button>
                             <Button disabled={processing} className="cursor-pointer p-4">
-                                {processing ? "Saving..." : "Create Role"}
+                                {processing ? "Saving..." : "Create User"}
                             </Button>
                         </div>
                     </form>

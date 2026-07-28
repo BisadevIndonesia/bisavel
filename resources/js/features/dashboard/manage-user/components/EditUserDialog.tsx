@@ -13,13 +13,13 @@ import {
 } from "@/components/ui/dialog";
 
 import InputError from "@/components/InputError";
-import TooltipWrapper from "@/components/TooltipWarapper";
+import TooltipWrapper from "@/components/tooltip-wrapper";
 import { Button } from "@/components/ui/button";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Roles } from "@/enums/Roles";
-import { PaginatedResponse } from "@/types/PaginatedResponse";
+import { PaginatedResponse } from "@/types/paginated-response";
 import { UserResponse } from "@/types/user-response";
 import { RoleResponse } from "../../manage-role/types/RoleResponse";
 

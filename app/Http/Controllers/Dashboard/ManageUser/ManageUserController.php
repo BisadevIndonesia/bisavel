@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Dashboard\ManageUser;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Dashboard\ManageUser\StoreUserRequest;
-use App\Http\Requests\ManageUser\UpdateUserRequest;
+use App\Http\Requests\Dashboard\ManageUser\UpdateUserRequest;
 use App\Models\User;
 use App\Services\Dashboard\ManageRole\ManageRoleService;
 use App\Services\Dashboard\ManageUser\ManageUserService;
@@ -31,7 +31,7 @@ class ManageUserController extends Controller
         $perPage = $request->query('perPage') ?? 10;
         $role = $request->query('role') ?? 'all';
 
-        return Inertia::render('Dashboard/ManageUser/ManageUser', [
+        return Inertia::render('Dashboard/ManageUser/Page', [
             'users' => $this->manageUserService->getUsers($query, $perPage, $role),
             'roles' => $this->manageRoleService->getRoles(),
             'filters' => [
@@ -47,7 +47,7 @@ class ManageUserController extends Controller
      */
     public function store(StoreUserRequest $request)
     {
-        Gate::authorize('store', User::class);
+        Gate::authorize('create', User::class);
 
         $this->manageUserService->create($request->validated());
 
