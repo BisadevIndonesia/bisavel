@@ -13,7 +13,8 @@ import {
 } from "@/components/ui/sidebar"
 import { Roles } from "@/enums/Roles"
 import { usePage } from "@inertiajs/react"
-import { CommandIcon, LayoutDashboardIcon, UserCog, Users } from "lucide-react"
+import { LayoutDashboardIcon, UserCog, Users } from "lucide-react"
+import { Logo } from "./logo"
 
 const data = {
   navMain: [
@@ -59,10 +60,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               asChild
               className="data-[slot=sidebar-menu-button]:p-1.5!"
             >
-              <a href="#">
-                <CommandIcon className="size-5!" />
-                <span className="text-base font-semibold">Acme Inc.</span>
-              </a>
+              <Logo />
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

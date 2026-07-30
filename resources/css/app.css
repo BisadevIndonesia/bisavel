@@ -2,6 +2,8 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@fortawesome/fontawesome-free/css/all.min.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -57,7 +59,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(94.526% 0.12925 101.419);
+  --primary: #FFF085;
   --primary-foreground: oklch(0.145 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: #112767;
