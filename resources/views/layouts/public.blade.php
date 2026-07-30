@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="@yield('twitter_description', 'Default description')">
     <meta name="twitter:image" content="@yield('twitter_image', asset('images/cover.jpg'))">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/public.ts'])
 
     {{-- Tempat schema atau meta tambahan --}}
     @stack('head')
