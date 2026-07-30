@@ -5,7 +5,7 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Roles } from "@/enums/Roles";
-import { PaginatedResponse } from "@/types/PaginatedResponse";
+import { PaginatedResponse } from "@/types/paginated-response";
 import { useForm } from "@inertiajs/react";
 import { Plus } from "lucide-react";
 import { FormEvent, useState } from "react";
