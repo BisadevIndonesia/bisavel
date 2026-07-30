@@ -4,11 +4,11 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card";
-import { User } from "@/types";
+import { UserResponse } from "@/types/user-response";
 
 export default function AccountCard({
     user
-}: { user: User }) {
+}: { user: UserResponse }) {
     return (
         <Card>
             <CardHeader>

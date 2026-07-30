@@ -1,5 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { User } from "@/types";
 
 export default function WelcomeCard({ name }: { name: string }) {
     return (
