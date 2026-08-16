@@ -3,11 +3,16 @@
 namespace App\Services\Dashboard\ManageRole;
 
 use App\Models\Role;
+use App\Services\ActivityLog\ActivityLogService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class ManageRoleService
 {
+    public function __construct(
+        protected ActivityLogService $activityLogService
+    ) {}
+
     /**
      * Get paginated roles.
      */
@@ -39,13 +44,21 @@ class ManageRoleService
     public function create(array $data): Role
     {
         return DB::transaction(function () use ($data) {
-
-            return Role::create([
+            $role = Role::create([
                 'name' => $data['name'],
             ]);
+
+            $this->activityLogService->logCrud(
+                module: 'Roles',
+                action: 'CREATE',
+                description: "Created role {$role->name}.",
+                model: $role,
+                after: ['name' => $role->name]
+            );
+
+            return $role;
         });
     }
-
 
     /**
      * Update role.
@@ -53,12 +66,24 @@ class ManageRoleService
     public function update(Role $role, array $data): Role
     {
         return DB::transaction(function () use ($role, $data) {
+            $before = ['name' => $role->name];
 
             $role->update([
                 'name' => $data['name'],
             ]);
 
-            return $role->refresh();
+            $refreshed = $role->refresh();
+
+            $this->activityLogService->logCrud(
+                module: 'Roles',
+                action: 'UPDATE',
+                description: "Updated role {$refreshed->name}.",
+                model: $refreshed,
+                before: $before,
+                after: ['name' => $refreshed->name]
+            );
+
+            return $refreshed;
         });
     }
 
@@ -68,7 +93,17 @@ class ManageRoleService
     public function delete(Role $role): void
     {
         DB::transaction(function () use ($role) {
+            $before = ['name' => $role->name];
+
             $role->delete();
+
+            $this->activityLogService->logCrud(
+                module: 'Roles',
+                action: 'DELETE',
+                description: "Deleted role {$before['name']}.",
+                model: Role::class,
+                before: $before
+            );
         });
     }
 
@@ -78,7 +113,21 @@ class ManageRoleService
     public function syncPermissions(Role $role, array $permissionIds): Role
     {
         DB::transaction(function () use ($role, $permissionIds) {
+            $before = $role->permissions()->pluck('name')->toArray();
+
             $role->syncPermissions($permissionIds);
+
+            $freshRole = $role->load('permissions');
+            $after = $freshRole->permissions->pluck('name')->toArray();
+
+            $this->activityLogService->logCrud(
+                module: 'Permissions',
+                action: 'UPDATE',
+                description: "Synced permissions for role {$role->name}.",
+                model: $freshRole,
+                before: ['permissions' => $before],
+                after: ['permissions' => $after]
+            );
         });
 
         return $role->load('permissions');
@@ -90,7 +139,21 @@ class ManageRoleService
     public function revokePermissions(Role $role, array $permissionIds): Role
     {
         DB::transaction(function () use ($role, $permissionIds) {
+            $before = $role->permissions()->pluck('name')->toArray();
+
             $role->revokePermissions($permissionIds);
+
+            $freshRole = $role->load('permissions');
+            $after = $freshRole->permissions->pluck('name')->toArray();
+
+            $this->activityLogService->logCrud(
+                module: 'Permissions',
+                action: 'UPDATE',
+                description: "Revoked permissions for role {$role->name}.",
+                model: $freshRole,
+                before: ['permissions' => $before],
+                after: ['permissions' => $after]
+            );
         });
 
         return $role->load('permissions');

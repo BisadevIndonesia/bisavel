@@ -35,4 +35,34 @@ return [
         ],
     ],
 
+    [
+        'open' => true,
+
+        'title' => 'API & Services',
+
+        'children' => [
+
+            [
+                'title' => 'Activity Log API',
+                'slug' => 'activity-log-api',
+            ],
+
+        ],
+    ],
+
+    [
+        'open' => true,
+
+        'title' => 'Administration',
+
+        'children' => [
+
+            [
+                'title' => 'Activity Log',
+                'slug' => 'activity-log',
+            ],
+
+        ],
+    ],
+
 ];

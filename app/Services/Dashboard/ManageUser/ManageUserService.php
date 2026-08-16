@@ -5,6 +5,7 @@ namespace App\Services\Dashboard\ManageUser;
 use App\Enums\RoleName;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\ActivityLog\ActivityLogService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,10 @@ use Illuminate\Support\Facades\Hash;
 
 class ManageUserService
 {
+    public function __construct(
+        protected ActivityLogService $activityLogService
+    ) {}
+
     /**
      * Get paginated users.
      */
@@ -56,7 +61,6 @@ class ManageUserService
     public function create(array $data): User
     {
         return DB::transaction(function () use ($data) {
-
             $role = Role::findOrFail($data['role_id']);
 
             if ($role->name === RoleName::SUPER_ADMIN) {
@@ -70,8 +74,21 @@ class ManageUserService
             ]);
 
             $user->assignRole($role);
+            $freshUser = $user->load('roles');
 
-            return $user->load('roles');
+            $this->activityLogService->logCrud(
+                module: 'Users',
+                action: 'CREATE',
+                description: "Created user {$freshUser->name} ({$freshUser->email}).",
+                model: $freshUser,
+                after: [
+                    'name' => $freshUser->name,
+                    'email' => $freshUser->email,
+                    'role' => $role->name,
+                ]
+            );
+
+            return $freshUser;
         });
     }
 
@@ -95,6 +112,12 @@ class ManageUserService
                 abort(403, 'The Super Admin role is already assigned to another user.');
             }
 
+            $before = [
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $currentRole,
+            ];
+
             $user->update([
                 'name' => $data['name'],
                 'email' => $data['email'],
@@ -110,7 +133,22 @@ class ManageUserService
                 $user->syncRoles($data['role_ids']);
             }
 
-            return $user->load('roles');
+            $updatedUser = $user->load('roles');
+
+            $this->activityLogService->logCrud(
+                module: 'Users',
+                action: 'UPDATE',
+                description: "Updated user {$updatedUser->name}.",
+                model: $updatedUser,
+                before: $before,
+                after: [
+                    'name' => $updatedUser->name,
+                    'email' => $updatedUser->email,
+                    'role' => $role->name,
+                ]
+            );
+
+            return $updatedUser;
         });
     }
 
@@ -126,10 +164,23 @@ class ManageUserService
                 abort(403, 'The Super Admin cannot be deleted');
             }
 
+            $before = [
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $currentRole,
+            ];
+
             $user->delete();
+
+            $this->activityLogService->logCrud(
+                module: 'Users',
+                action: 'DELETE',
+                description: "Deleted user {$user->name}.",
+                model: User::class,
+                before: $before
+            );
         });
     }
-
 
     /**
      * Get user options.
