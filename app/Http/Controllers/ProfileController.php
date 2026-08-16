@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
 use App\Models\User;
+use App\Services\ActivityLog\ActivityLogService;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,6 +16,10 @@ use Inertia\Response;
 
 class ProfileController extends Controller
 {
+    public function __construct(
+        protected ActivityLogService $activityLogService
+    ) {}
+
     /**
      * Display the user's profile form.
      */
@@ -33,13 +38,31 @@ class ProfileController extends Controller
     {
         Gate::authorize('update', [$request->user(), User::class]);
 
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $before = [
+            'name' => $user->name,
+            'email' => $user->email,
+        ];
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user->fill($request->validated());
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
         }
 
-        $request->user()->save();
+        $user->save();
+
+        $this->activityLogService->logCrud(
+            module: 'Profile',
+            action: 'UPDATE',
+            description: 'Updated profile information.',
+            model: $user,
+            before: $before,
+            after: [
+                'name' => $user->name,
+                'email' => $user->email,
+            ]
+        );
 
         return Redirect::route('profile.edit');
     }
@@ -56,6 +79,20 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+
+        $before = [
+            'name' => $user->name,
+            'email' => $user->email,
+        ];
+
+        $this->activityLogService->logCrud(
+            module: 'Profile',
+            action: 'DELETE',
+            description: "Deleted user account {$user->name}.",
+            model: User::class,
+            before: $before,
+            user: $user
+        );
 
         Auth::logout();
 
